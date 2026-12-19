@@ -1,0 +1,61 @@
+---
+pagetitle: "How to use it"
+description: "Choose a folder, connect to Strata, start a job and follow its progress."
+---
+
+:::: {.page-head}
+
+# How to use it
+
+::: {.lead-line}
+Open Strata and load your model. Close [PicCraft](https://peter.beens.ca/PicCraft/) if you use it. Then double-click `start.cmd`.
+:::
+
+::::
+
+## Set up a job {#setup}
+
+![The three steps. Click a picture to enlarge it.](assets/images/setup-arrows.webp){fig-alt="The three setup steps, with arrows. Photo folder: where your photos are. Count photos: shows how many still need descriptions. API key: only if Strata uses a key. Check Strata: checks that the model is ready. Checkboxes: what to save, either or both. Start or Continue button: starts, or continues where you stopped."}
+
+1. **Choose your photos.** Select **Choose folder**, or type the folder's path and select **Count photos**. Choose the highest folder you want, such as one for a whole year. Subfolders are included.
+2. **Connect to Strata.** If Strata uses an API key, paste it in. Then select **Check Strata**.
+3. **Choose what to save**, then select **Start**. If part of the folder is already done, the button says **Continue**.
+
+**Try a few photos first.** Open **Options**, set **Photos this time** to 20, and look at the results before you describe everything.
+
+## Follow the progress {#progress}
+
+![What the numbers mean.](assets/images/progress-arrows.webp){fig-alt="The progress panel, with arrows. Counts: described so far, in all sessions. Pause and Stop: pause, or stop and continue another day. Open CSV: every photo in one list. Last 10 minutes: recent speed. This run: average since you pressed Start. Time left: estimated from that average. Reading: how fast the model reads. Writing: how fast it writes."}
+
+- **Pause** finishes the current group of photos, then waits for you to select **Resume**.
+- **Stop** finishes the current group, then ends the job. To continue, even days later, choose the same folder again.
+- You can close the browser tab while a job runs, but keep the small window open.
+
+A token is a piece of a word or picture. Reading is much faster than writing, so short descriptions save the most time.
+
+![New descriptions appear under their photos.](assets/images/descriptions.webp){fig-alt="Eight photos from a street in Cuba, each with a one-sentence description and its filename."}
+
+## Change the options {#options}
+
+![The options already have settings that worked well in our tests.](assets/images/options-arrows.webp){fig-alt="The options, with arrows. Photos this time: empty means all, try 20 first. Image size: smaller is faster but loses detail. Photos per request: how many photos are sent together. Requests at once: keep 1, unless Strata is set up for more. Instructions for the model: what the model is asked to write, which you can change to suit your photos."}
+
+## Find your descriptions {#results}
+
+The tool adds one `_alt-text` folder inside the folder you chose.
+
+| What | Where |
+|---|---|
+| CSV file | `_alt-text\alt-text.csv`, listing every photo. It's refreshed every few minutes |
+| PicCraft files | `.piccraft.json`, one in each photo folder. [PicCraft](https://peter.beens.ca/PicCraft/) shows them as alt text |
+| Progress and history | `_alt-text\_data`. Keep this folder, so the tool remembers what it has done |
+
+## Use the command line {#command-line}
+
+The same jobs run without the web page:
+
+```powershell
+.\.venv\Scripts\python.exe -m create_alt_text status "D:\Pictures\2026"
+.\.venv\Scripts\python.exe -m create_alt_text run "D:\Pictures\2026" --limit 20
+```
+
+`status` only counts. `run` writes descriptions. The [README](https://github.com/pbeens/create-alt-text-using-strata#options-for-run) lists every option.

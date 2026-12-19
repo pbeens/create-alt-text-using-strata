@@ -1,0 +1,70 @@
+---
+pagetitle: "Describe your photos on your own computer"
+resources:
+  - assets/js/*.js
+---
+
+:::: {.hero}
+
+# Alt text for all your photos, written on your own computer
+
+::: {.lead}
+Choose a folder, and this free Windows tool describes every JPEG in it. The AI model runs on your computer in [Strata](https://github.com/Niko1221/Strata), so your photos aren't sent to an online service.
+:::
+
+::: {.actions}
+[Install it](install.qmd)
+[See how it works](use.qmd){.secondary}
+:::
+
+::: {.note}
+For Windows 10 and 11. You also need Python, Strata, and a graphics card that can run a model that reads pictures.
+:::
+
+![A job on 7,935 photos. The newest photos appear with their descriptions, so you can check them as they arrive.](assets/images/running.webp){fig-alt="The tool during a job: 9.2 percent done, 969 images per hour, about seven and a half hours left, and eight photos with a one-sentence description under each."}
+
+::::
+
+## What it does {#what}
+
+::::: {.features}
+
+::: {}
+### Describes a whole folder tree
+
+It finds every `.jpg` and `.jpeg`, in subfolders too, and writes one sentence about each. Identical copies are described only once.
+:::
+
+::: {}
+### Leaves your photos alone
+
+It never changes, moves or renames a photo, and never replaces alt text that is already there.
+:::
+
+::: {}
+### Stops and starts when you like
+
+Stop at any time and continue another day. Add photos later, and it describes only the new ones. It's built for collections of 100,000 photos or more.
+:::
+
+::: {}
+### Saves where you need it
+
+Choose [PicCraft](https://peter.beens.ca/PicCraft/) files beside your photos, one CSV file that opens in Excel, or both.
+:::
+
+:::::
+
+## How fast is it? {#speed}
+
+On an NVIDIA RTX 3060 with 12 GB of memory, our jobs ran at about 800 to 1,300 photos an hour. At that speed, 10,000 photos take roughly 8 to 13 hours. The page shows your own speed and the time left, with charts for each hour.
+
+## Check the descriptions {#check}
+
+::: {.panel}
+The model can be wrong. It may miscount people, misread signs or miss what matters to you. Review the descriptions before you publish them.
+:::
+
+## Have a suggestion, or found a problem?
+
+[Tell us on GitHub](https://github.com/pbeens/create-alt-text-using-strata/issues).

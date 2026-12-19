@@ -1,0 +1,39 @@
+---
+pagetitle: "Privacy and your files"
+description: "Where your photos go, what the tool writes, and how it handles your API key."
+---
+
+:::: {.page-head}
+
+# Privacy and your files
+
+::: {.lead-line}
+Your photos stay on your computer, and the tool never changes them.
+:::
+
+::::
+
+## Where your photos go {#photos}
+
+The tool makes a small copy of each photo in memory and sends it to Strata on the same computer. It doesn't save the copy, and the copy doesn't contain the photo's camera or location details. The tool has no account, advertising or usage tracking.
+
+You can tell the tool to use Strata on another computer, but only with a command-line option that you add yourself.
+
+## What it writes {#writes}
+
+- One `_alt-text` folder inside the folder you choose.
+- If you leave **PicCraft files** ticked, a `.piccraft.json` file and its backup in each photo folder. Other details in an existing file are kept.
+
+It never deletes, moves, renames or edits a photo.
+
+## Who can open the page {#page}
+
+Only programs on your computer can reach the tool's page, and they need its private address. Don't share that address.
+
+## Your API key {#key}
+
+The tool keeps the key in memory and never writes it to its logs or progress files. If **Remember this key** is ticked, your browser also stores it as plain text, so that you don't need to paste it again. To delete it, untick the box. Untick it on a shared computer.
+
+## What you publish {#publish}
+
+Descriptions can mention people, places or things you'd rather keep private. Check them before you share them.

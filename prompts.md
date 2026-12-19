@@ -2,6 +2,14 @@
 
 Paraphrased, program-related prompts, newest first.
 
+## User Prompt 19
+
+- **Timestamp:** 2026-12-19T17:48:35
+- **Goal:** Build the website.
+- **Summary:** Build a local preview of the website, using screenshots of the running tool. Add arrows that explain each control, and keep the originals suitable for a later Remotion video.
+- **Computer:** XPS-8950
+- **Agent:** Claude Code
+
 ## User Prompt 18
 
 - **Timestamp:** 2026-12-19T17:41:22

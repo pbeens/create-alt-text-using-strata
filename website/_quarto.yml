@@ -1,0 +1,61 @@
+project:
+  type: website
+  post-render: publish-to-docs.ts
+  render:
+    - "*.qmd"
+  resources:
+    - .nojekyll
+    - assets/fonts/*
+
+website:
+  title: "Create Alt Text Using Strata"
+  description: "A free Windows tool that writes alt text for a folder of photos, using an AI model that runs on your own computer."
+  site-url: https://peter.beens.ca/create-alt-text-using-strata/
+  favicon: assets/images/icon.png
+  open-graph:
+    image: assets/images/social-card.png
+    image-alt: "The tool during a job, showing progress, speed and time left"
+  twitter-card:
+    card-style: summary_large_image
+  navbar:
+    title: "Create Alt Text"
+    logo: assets/images/icon.png
+    logo-alt: "Create Alt Text icon"
+    pinned: false
+    search: false
+    right:
+      - text: "Install"
+        href: install.qmd
+      - text: "How to use it"
+        href: use.qmd
+      - text: "Help"
+        href: help.qmd
+      - text: "Privacy"
+        href: privacy.qmd
+      - text: "GitHub"
+        icon: github
+        href: https://github.com/pbeens/create-alt-text-using-strata
+      - text: "Buy Me a Coffee"
+        icon: cup-hot
+        href: https://buymeacoffee.com/pbeens
+  page-footer:
+    left: |
+      Free and open source under the [MIT License](https://github.com/pbeens/create-alt-text-using-strata/blob/main/LICENSE). By [Peter Beens](https://peter.beens.ca/).
+    right: |
+      An independent project, not affiliated with Strata.
+
+format:
+  html:
+    theme:
+      light: [default, light.scss]
+      dark: [default, dark.scss]
+    respect-user-color-scheme: true
+    css: styles.css
+    include-after-body:
+      text: |
+        <script src="/assets/js/theme.js"></script>
+        <script src="/assets/js/screenshots.js"></script>
+    page-layout: custom
+    toc: false
+    anchor-sections: false
+    lightbox: false

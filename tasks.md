@@ -2,21 +2,18 @@
 
 ## Current focus
 
-Stage 5: public documentation
+Stage 5: public website, published from `docs/` once GitHub Pages is turned on
 
 ## Next tasks
 
-- [ ] 5. Public documentation and website, checked against the official Strata docs and following `DESIGN.md`.
+- [ ] 5. Turn on GitHub Pages (`main`, `/docs`), check the live site, then link to it from `README.md`.
+- [ ] 6. Video, made with Remotion from `captures/`.
 
 ## Ideas for later
 
 - Edit descriptions in the browser
 - Queue several folders
 - A double-click `.exe`
-
-## Open questions
-
-- Should the website use Quarto, like PicCraft's?
 
 ## Recently completed
 

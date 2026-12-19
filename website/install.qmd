@@ -1,0 +1,81 @@
+---
+pagetitle: "Install"
+description: "How to install Strata, Python and the alt text tool on Windows."
+---
+
+:::: {.page-head}
+
+# Install
+
+::: {.lead-line}
+You do this once. Most of the time goes to downloading the model, which is large.
+:::
+
+::::
+
+## 1. Install Strata and a model {#strata}
+
+Skip this step if Strata already runs on your computer.
+
+1. Open Strata's [latest release](https://github.com/Niko1221/Strata/releases/latest), then download and run the Windows installer. Its name ends in `windows-x64-setup.exe`.
+2. Open Strata. The first time, it shows the engine for your graphics card. Choose **Download**.
+3. Choose a model that can read pictures, and leave pictures turned on.
+4. Load the model, and keep Strata open while you use this tool.
+
+We tested with **Qwen4-35B-A3B, Strata Compact** on an NVIDIA RTX 3060 with 12 GB of memory. For other computers, see Strata's guide to [which model fits](https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md#pick-by-memory) and its [install guide](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md).
+
+## 2. Install Python {#python}
+
+Download [Python](https://www.python.org/downloads/) 3.12 or later and install it.
+
+## 3. Download this tool {#download}
+
+Choose one way.
+
+:::: {.plans}
+
+::: {}
+### ZIP file
+
+The simplest way.
+
+1. [Download the ZIP file](https://github.com/pbeens/create-alt-text-using-strata/archive/refs/heads/main.zip).
+2. Right-click it and select **Extract All**.
+:::
+
+::: {}
+### GitHub Desktop
+
+The easiest to update.
+
+1. Install [GitHub Desktop](https://desktop.github.com/).
+2. On the [project page](https://github.com/pbeens/create-alt-text-using-strata), select **Code**, then **Open with GitHub Desktop**.
+3. Select **Clone**.
+:::
+
+::: {}
+### Command line
+
+With [Git](https://git-scm.com/downloads) installed, run:
+
+```powershell
+git clone https://github.com/pbeens/create-alt-text-using-strata.git
+```
+:::
+
+::::
+
+## 4. Set it up {#setup}
+
+Open the tool's folder in File Explorer, the one that contains `start.cmd`. Right-click an empty area, select **Open in Terminal**, and run these two lines:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+## 5. Open it {#open}
+
+Double-click `start.cmd`. A small window opens, and then your browser shows the tool. Keep the small window open while you use it.
+
+[Next: how to use it](use.qmd). If something goes wrong, see [Help](help.qmd).

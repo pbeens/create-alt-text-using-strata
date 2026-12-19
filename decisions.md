@@ -2,6 +2,11 @@
 
 Newest first. Current code and newer instructions win if an entry is stale.
 
+## 2026-12-19: Quarto website, like PicCraft's
+
+- **Context:** the site needs install, use, help and privacy pages that match the owner's other sites.
+- **Decision:** keep Quarto source in `website/` and serve `docs/` with GitHub Pages. Draw arrows with a script, so that new screenshots can be labelled the same way.
+
 ## 2026-12-19: The browser may remember the API key
 
 - **Context:** typing the key in every session is tedious.

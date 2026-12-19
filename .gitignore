@@ -12,3 +12,6 @@ _alt-text/
 __pycache__/
 .pytest_cache/
 .env
+
+# Screenshots before they are checked
+captures/

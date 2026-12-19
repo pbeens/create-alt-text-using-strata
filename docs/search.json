@@ -1,0 +1,170 @@
+[
+  {
+    "objectID": "use.html#setup",
+    "href": "use.html#setup",
+    "title": "Create Alt Text Using Strata",
+    "section": "Set up a job",
+    "text": "Set up a job\n\n\n\nThe three steps. Click a picture to enlarge it.\n\n\n\nChoose your photos. Select Choose folder, or type the folder’s path and select Count photos. Choose the highest folder you want, such as one for a whole year. Subfolders are included.\nConnect to Strata. If Strata uses an API key, paste it in. Then select Check Strata.\nChoose what to save, then select Start. If part of the folder is already done, the button says Continue.\n\nTry a few photos first. Open Options, set Photos this time to 20, and look at the results before you describe everything."
+  },
+  {
+    "objectID": "use.html#progress",
+    "href": "use.html#progress",
+    "title": "Create Alt Text Using Strata",
+    "section": "Follow the progress",
+    "text": "Follow the progress\n\n\n\nWhat the numbers mean.\n\n\n\nPause finishes the current group of photos, then waits for you to select Resume.\nStop finishes the current group, then ends the job. To continue, even days later, choose the same folder again.\nYou can close the browser tab while a job runs, but keep the small window open.\n\nA token is a piece of a word or picture. Reading is much faster than writing, so short descriptions save the most time.\n\n\n\nNew descriptions appear under their photos."
+  },
+  {
+    "objectID": "use.html#options",
+    "href": "use.html#options",
+    "title": "Create Alt Text Using Strata",
+    "section": "Change the options",
+    "text": "Change the options\n\n\n\nThe options already have settings that worked well in our tests."
+  },
+  {
+    "objectID": "use.html#results",
+    "href": "use.html#results",
+    "title": "Create Alt Text Using Strata",
+    "section": "Find your descriptions",
+    "text": "Find your descriptions\nThe tool adds one _alt-text folder inside the folder you chose.\n\n\n\nWhat\nWhere\n\n\n\n\nCSV file\n_alt-text\\alt-text.csv, listing every photo. It’s refreshed every few minutes\n\n\nPicCraft files\n.piccraft.json, one in each photo folder. PicCraft shows them as alt text\n\n\nProgress and history\n_alt-text\\_data. Keep this folder, so the tool remembers what it has done"
+  },
+  {
+    "objectID": "use.html#command-line",
+    "href": "use.html#command-line",
+    "title": "Create Alt Text Using Strata",
+    "section": "Use the command line",
+    "text": "Use the command line\nThe same jobs run without the web page:\n.\\.venv\\Scripts\\python.exe -m create_alt_text status \"D:\\Pictures\\2026\"\n.\\.venv\\Scripts\\python.exe -m create_alt_text run \"D:\\Pictures\\2026\" --limit 20\nstatus only counts. run writes descriptions. The README lists every option."
+  },
+  {
+    "objectID": "install.html#strata",
+    "href": "install.html#strata",
+    "title": "Create Alt Text Using Strata",
+    "section": "1. Install Strata and a model",
+    "text": "1. Install Strata and a model\nSkip this step if Strata already runs on your computer.\n\nOpen Strata’s latest release, then download and run the Windows installer. Its name ends in windows-x64-setup.exe.\nOpen Strata. The first time, it shows the engine for your graphics card. Choose Download.\nChoose a model that can read pictures, and leave pictures turned on.\nLoad the model, and keep Strata open while you use this tool.\n\nWe tested with Qwen4-35B-A3B, Strata Compact on an NVIDIA RTX 3060 with 12 GB of memory. For other computers, see Strata’s guide to which model fits and its install guide."
+  },
+  {
+    "objectID": "install.html#python",
+    "href": "install.html#python",
+    "title": "Create Alt Text Using Strata",
+    "section": "2. Install Python",
+    "text": "2. Install Python\nDownload Python 3.12 or later and install it."
+  },
+  {
+    "objectID": "install.html#download",
+    "href": "install.html#download",
+    "title": "Create Alt Text Using Strata",
+    "section": "3. Download this tool",
+    "text": "3. Download this tool\nChoose one way.\n\n\nZIP file\nThe simplest way.\n\nDownload the ZIP file.\nRight-click it and select Extract All.\n\n\n\nGitHub Desktop\nThe easiest to update.\n\nInstall GitHub Desktop.\nOn the project page, select Code, then Open with GitHub Desktop.\nSelect Clone.\n\n\n\nCommand line\nWith Git installed, run:\ngit clone https://github.com/pbeens/create-alt-text-using-strata.git"
+  },
+  {
+    "objectID": "install.html#setup",
+    "href": "install.html#setup",
+    "title": "Create Alt Text Using Strata",
+    "section": "4. Set it up",
+    "text": "4. Set it up\nOpen the tool’s folder in File Explorer, the one that contains start.cmd. Right-click an empty area, select Open in Terminal, and run these two lines:\npython -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt"
+  },
+  {
+    "objectID": "install.html#open",
+    "href": "install.html#open",
+    "title": "Create Alt Text Using Strata",
+    "section": "5. Open it",
+    "text": "5. Open it\nDouble-click start.cmd. A small window opens, and then your browser shows the tool. Keep the small window open while you use it.\nNext: how to use it. If something goes wrong, see Help."
+  },
+  {
+    "objectID": "help.html#opening",
+    "href": "help.html#opening",
+    "title": "Create Alt Text Using Strata",
+    "section": "Opening the tool",
+    "text": "Opening the tool\n\nThe window says the tool is not set up yet\nDo step 4 of the install guide, then double-click start.cmd again.\n\n\nThe page says it’s only the page’s file\nYou opened index.html directly. Close it and double-click start.cmd in the tool’s folder.\n\n\nThe browser doesn’t open\nCopy the full address from the small window, including the part after token=, and paste it into your browser."
+  },
+  {
+    "objectID": "help.html#strata",
+    "href": "help.html#strata",
+    "title": "Create Alt Text Using Strata",
+    "section": "Connecting to Strata",
+    "text": "Connecting to Strata\n\nStrata could not be reached\nMake sure Strata is open and its model has loaded. The tool looks for Strata at http://127.0.0.1:47831/v1. If Strata shows a different address, start the tool with that one, for example:\n.\\.venv\\Scripts\\python.exe -m create_alt_text web --url http://127.0.0.1:8080/v1\n\n\nStrata did not accept the API key\nCopy the key from Strata again. If you started the model with Strata’s terminal version, this command shows the key:\nstrata launch --show-key\n\n\nThe model is loaded without picture reading\nTurn on pictures for the model in Strata, or choose a model that can read pictures. Then load it again."
+  },
+  {
+    "objectID": "help.html#photos",
+    "href": "help.html#photos",
+    "title": "Create Alt Text Using Strata",
+    "section": "Photos and folders",
+    "text": "Photos and folders\n\nA folder does not allow new files\nWindows won’t let the tool save in that folder, so its photos are skipped. Allow changes to the folder, or untick PicCraft files and save only the CSV file.\n\n\nA photo could not be read\nThe file is empty, damaged or not really a JPEG. The tool lists it under Problems and carries on with the rest.\n\n\nSome photos are not counted\nOnly .jpg and .jpeg files are included. The tool skips folders named .picasaoriginals and Lightroom, and files whose names begin with ._, which Macs create and which aren’t photos.\n\n\nThe CSV file is not updating\nClose it in Excel. The tool updates it again within a few minutes, and when the job ends."
+  },
+  {
+    "objectID": "help.html#speed",
+    "href": "help.html#speed",
+    "title": "Create Alt Text Using Strata",
+    "section": "Speed",
+    "text": "Speed\n\nIt’s slower than expected\nClose other programs that use the graphics card. A smaller image size is faster but misses small details. A smaller model that fits in your graphics card’s memory may help most."
+  },
+  {
+    "objectID": "help.html#else",
+    "href": "help.html#else",
+    "title": "Create Alt Text Using Strata",
+    "section": "Something else",
+    "text": "Something else\nSee Strata’s troubleshooting guide, or report a problem with this tool. Leave out your API key and the tool’s private address."
+  },
+  {
+    "objectID": "index.html#what",
+    "href": "index.html#what",
+    "title": "Create Alt Text Using Strata",
+    "section": "What it does",
+    "text": "What it does\n\n\nDescribes a whole folder tree\nIt finds every .jpg and .jpeg, in subfolders too, and writes one sentence about each. Identical copies are described only once.\n\n\nLeaves your photos alone\nIt never changes, moves or renames a photo, and never replaces alt text that is already there.\n\n\nStops and starts when you like\nStop at any time and continue another day. Add photos later, and it describes only the new ones. It’s built for collections of 100,000 photos or more.\n\n\nSaves where you need it\nChoose PicCraft files beside your photos, one CSV file that opens in Excel, or both."
+  },
+  {
+    "objectID": "index.html#speed",
+    "href": "index.html#speed",
+    "title": "Create Alt Text Using Strata",
+    "section": "How fast is it?",
+    "text": "How fast is it?\nOn an NVIDIA RTX 3060 with 12 GB of memory, our jobs ran at about 800 to 1,300 photos an hour. At that speed, 10,000 photos take roughly 8 to 13 hours. The page shows your own speed and the time left, with charts for each hour."
+  },
+  {
+    "objectID": "index.html#check",
+    "href": "index.html#check",
+    "title": "Create Alt Text Using Strata",
+    "section": "Check the descriptions",
+    "text": "Check the descriptions\n\nThe model can be wrong. It may miscount people, misread signs or miss what matters to you. Review the descriptions before you publish them."
+  },
+  {
+    "objectID": "index.html#have-a-suggestion-or-found-a-problem",
+    "href": "index.html#have-a-suggestion-or-found-a-problem",
+    "title": "Create Alt Text Using Strata",
+    "section": "Have a suggestion, or found a problem?",
+    "text": "Have a suggestion, or found a problem?\nTell us on GitHub."
+  },
+  {
+    "objectID": "privacy.html#photos",
+    "href": "privacy.html#photos",
+    "title": "Create Alt Text Using Strata",
+    "section": "Where your photos go",
+    "text": "Where your photos go\nThe tool makes a small copy of each photo in memory and sends it to Strata on the same computer. It doesn’t save the copy, and the copy doesn’t contain the photo’s camera or location details. The tool has no account, advertising or usage tracking.\nYou can tell the tool to use Strata on another computer, but only with a command-line option that you add yourself."
+  },
+  {
+    "objectID": "privacy.html#writes",
+    "href": "privacy.html#writes",
+    "title": "Create Alt Text Using Strata",
+    "section": "What it writes",
+    "text": "What it writes\n\nOne _alt-text folder inside the folder you choose.\nIf you leave PicCraft files ticked, a .piccraft.json file and its backup in each photo folder. Other details in an existing file are kept.\n\nIt never deletes, moves, renames or edits a photo."
+  },
+  {
+    "objectID": "privacy.html#page",
+    "href": "privacy.html#page",
+    "title": "Create Alt Text Using Strata",
+    "section": "Who can open the page",
+    "text": "Who can open the page\nOnly programs on your computer can reach the tool’s page, and they need its private address. Don’t share that address."
+  },
+  {
+    "objectID": "privacy.html#key",
+    "href": "privacy.html#key",
+    "title": "Create Alt Text Using Strata",
+    "section": "Your API key",
+    "text": "Your API key\nThe tool keeps the key in memory and never writes it to its logs or progress files. If Remember this key is ticked, your browser also stores it as plain text, so that you don’t need to paste it again. To delete it, untick the box. Untick it on a shared computer."
+  },
+  {
+    "objectID": "privacy.html#publish",
+    "href": "privacy.html#publish",
+    "title": "Create Alt Text Using Strata",
+    "section": "What you publish",
+    "text": "What you publish\nDescriptions can mention people, places or things you’d rather keep private. Check them before you share them."
+  }
+]

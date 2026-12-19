@@ -16,7 +16,8 @@ A Windows desktop utility that writes alt text for a folder of JPEGs using a vis
 - `start.cmd`: opens the web interface with a double-click.
 - `images/`: screenshots for the README and website. Use only pictures that the owner has approved.
 - `tests/`: automated tests with a fake Strata server and generated images.
-- `website/` (when built): website source. `docs/` will hold generated output only; never edit it by hand.
+- `scripts/`: make the website's pictures. `captures/` holds the originals, ignored by git.
+- `website/`: Quarto source. Run `quarto render` there to rebuild `docs/`, which is generated; never edit it by hand. Update it when `README.md` changes.
 
 ## Safety rules
 

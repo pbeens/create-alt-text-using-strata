@@ -181,6 +181,8 @@ The tests use a fake Strata server and generated images, so they need no model o
 
 See [AGENTS.md](AGENTS.md) for project rules, [tasks.md](tasks.md) for current work, [decisions.md](decisions.md) for design decisions and [DESIGN.md](DESIGN.md) for the website design standard.
 
+The website's source is in [website/](website/README.md), and the tools that make its pictures are in [scripts/](scripts/README.md).
+
 ## Licence
 
 [MIT](LICENSE)

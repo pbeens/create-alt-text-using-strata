@@ -1,0 +1,78 @@
+---
+pagetitle: "Help"
+description: "Fixes for common problems with Strata, API keys, folders and files."
+---
+
+:::: {.page-head}
+
+# Help
+
+::: {.lead-line}
+Find the message or problem you see.
+:::
+
+::::
+
+## Opening the tool {#opening}
+
+### The window says the tool is not set up yet
+
+Do [step 4 of the install guide](install.qmd#setup), then double-click `start.cmd` again.
+
+### The page says it's only the page's file
+
+You opened `index.html` directly. Close it and double-click `start.cmd` in the tool's folder.
+
+### The browser doesn't open
+
+Copy the full address from the small window, including the part after `token=`, and paste it into your browser.
+
+## Connecting to Strata {#strata}
+
+### Strata could not be reached
+
+Make sure Strata is open and its model has loaded. The tool looks for Strata at `http://127.0.0.1:47831/v1`. If Strata shows a different address, start the tool with that one, for example:
+
+```powershell
+.\.venv\Scripts\python.exe -m create_alt_text web --url http://127.0.0.1:8080/v1
+```
+
+### Strata did not accept the API key
+
+Copy the key from Strata again. If you started the model with Strata's terminal version, this command shows the key:
+
+```powershell
+strata launch --show-key
+```
+
+### The model is loaded without picture reading
+
+Turn on pictures for the model in Strata, or choose a model that can read pictures. Then load it again.
+
+## Photos and folders {#photos}
+
+### A folder does not allow new files
+
+Windows won't let the tool save in that folder, so its photos are skipped. Allow changes to the folder, or untick **PicCraft files** and save only the CSV file.
+
+### A photo could not be read
+
+The file is empty, damaged or not really a JPEG. The tool lists it under **Problems** and carries on with the rest.
+
+### Some photos are not counted
+
+Only `.jpg` and `.jpeg` files are included. The tool skips folders named `.picasaoriginals` and `Lightroom`, and files whose names begin with `._`, which Macs create and which aren't photos.
+
+### The CSV file is not updating
+
+Close it in Excel. The tool updates it again within a few minutes, and when the job ends.
+
+## Speed {#speed}
+
+### It's slower than expected
+
+Close other programs that use the graphics card. A smaller image size is faster but misses small details. A smaller model that fits in your graphics card's memory may help most.
+
+## Something else {#else}
+
+See Strata's [troubleshooting guide](https://github.com/Niko1221/Strata/blob/main/docs/TROUBLESHOOTING.md), or [report a problem with this tool](https://github.com/pbeens/create-alt-text-using-strata/issues). Leave out your API key and the tool's private address.
