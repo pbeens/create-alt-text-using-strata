@@ -1,10 +1,5 @@
-# Private starting material: do not publish
-reference/
-START_HERE_PROMPT.md
-
 # Generated output and photo data
 _alt-text/
-_thumbnails/
 .piccraft.json*
 *.jsonl
 *.log

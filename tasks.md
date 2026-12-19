@@ -6,7 +6,6 @@ Stage 5: public documentation
 
 ## Next tasks
 
-- [ ] 4. Try the web interface with real Strata and the folder dialog.
 - [ ] 5. Public documentation and website, checked against the official Strata docs and following `DESIGN.md`.
 
 ## Ideas for later
@@ -21,6 +20,7 @@ Stage 5: public documentation
 
 ## Recently completed
 
+- 2026-12-19: Stage 4, the owner tried the web interface and confirmed that it works. Unneeded files and entries were removed.
 - 2026-12-19: Stage 3, the local web interface, tested in Chrome with a fake Strata server.
 - 2026-12-19: Real test on 177 photos: all described, no errors, originals unchanged. Benchmark results are in `decisions.md`.
 - 2026-12-19: Stage 2, the command line (`run`, `status`, `check`).

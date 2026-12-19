@@ -14,8 +14,8 @@ A Windows desktop utility that writes alt text for a folder of JPEGs using a vis
 
 - `create_alt_text/`: application code. The web interface (`web.py` and `page/`) and command line (`cli.py`) both call `processor.py`.
 - `start.cmd`: opens the web interface with a double-click.
+- `images/`: screenshots for the README and website. Use only pictures that the owner has approved.
 - `tests/`: automated tests with a fake Strata server and generated images.
-- `reference/`: private, ignored by git. Never commit it or copy personal details from it.
 - `website/` (when built): website source. `docs/` will hold generated output only; never edit it by hand.
 
 ## Safety rules
@@ -28,7 +28,7 @@ A Windows desktop utility that writes alt text for a folder of JPEGs using a vis
 - Never store the API key in the repository, logs or progress files. The server never sends it to the web page. The page may keep a key typed there in the browser's local storage, while **Remember this key** is ticked.
 - The web server listens on this computer only. Keep its host, cookie and origin checks on every request.
 - Never change folder permissions without asking.
-- Never commit photos, thumbnails, sidecars, logs or keys.
+- Never commit photos, thumbnails, sidecars, logs, keys or personal details.
 - Ask before using the GPU, creating a remote or pushing.
 
 ## Working rules

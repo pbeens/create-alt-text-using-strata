@@ -15,10 +15,10 @@ Newest first. Current code and newer instructions win if an entry is stale.
 - **Decision:** either output can be turned off, but not both. With PicCraft output on, sidecars decide what is done, as before. With it off, the catalog database does, and nothing is written beside the photos.
 - **Consequence:** deleting `_alt-text` after a CSV-only job loses its progress.
 
-## 2026-12-19: Thumbnails are not kept
+## 2026-12-19: Catalog folder is `_alt-text`, and thumbnails are not kept
 
 - **Context:** the owner decided that saved thumbnails are not needed, which reverses the starting brief.
-- **Decision:** make thumbnails in memory only. The catalog folder is now `_alt-text`, holding the CSV and the database. This replaces the `_thumbnails` entry below; the marker file and its rules stay.
+- **Decision:** make thumbnails in memory only. The catalog folder, `_alt-text`, holds the CSV and the database. A marker file identifies it: skip any folder containing the marker, whatever its name, and refuse to use an existing unmarked folder. This keeps the tool from scanning its own output or taking over a folder that belongs to the user.
 - **Alternatives for tracking progress:** a JSON file, which must be rewritten in full after every batch and is slow and fragile at 100,000 photos.
 - **Revisit if:** other tools need thumbnails.
 
@@ -63,23 +63,11 @@ Newest first. Current code and newer instructions win if an entry is stale.
 - **Alternatives:** an append-only JSONL manifest, which is slow to reload at this size.
 - **Revisit if:** the database causes trouble on network drives.
 
-## 2026-12-19: Catalog folder is `_thumbnails`, identified by a marker file
-
-- **Context:** the tool must not scan its own output, or take over a folder that belongs to the user.
-- **Decision:** mirror the source tree inside `_thumbnails`. Skip any folder containing the marker file, whatever its name, and refuse to use an existing unmarked folder.
-- **Alternatives:** `_alt-text-catalog`; skipping by folder name.
-- **Status:** replaced in part by "Thumbnails are not kept" above.
-
 ## 2026-12-19: Tune throughput by measurement
 
 - **Context:** below 24 GB of graphics memory, Strata reads images on the processor, and the model thinks at high effort unless told otherwise.
 - **Decision:** turn thinking off per request, prepare thumbnails while Strata works, and make image size, batch size and simultaneous requests adjustable. Choose defaults from a benchmark of speed and description quality.
 - **Revisit if:** Strata or the model changes.
-
-## 2026-12-19: CSV output as well as sidecars
-
-- **Context:** not everyone uses PicCraft.
-- **Decision:** write `alt-text.csv` in the catalog folder.
 
 ## 2026-12-19: Python and Pillow; MIT licence
 

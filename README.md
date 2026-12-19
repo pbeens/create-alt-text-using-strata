@@ -2,7 +2,9 @@
 
 A Windows utility that writes short alt-text descriptions for a folder of JPEGs, using a vision model that runs on your own computer in [Strata](https://github.com/Niko1221/Strata). Photos are not sent to an outside service.
 
-**Status:** in development. The command line and web interface work; the full user guide comes next.
+**Status:** the web interface and command line both work. A fuller user guide is planned.
+
+![The web interface during a job, showing progress, speed, time left, and the latest photos with their descriptions](images/progress.png)
 
 ## What it does
 

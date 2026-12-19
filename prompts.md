@@ -2,6 +2,14 @@
 
 Paraphrased, program-related prompts, newest first.
 
+## User Prompt 18
+
+- **Timestamp:** 2026-12-19T17:41:22
+- **Goal:** Clean up and publish.
+- **Summary:** The web page works. Remove anything no longer needed, including the private starting material, then merge into `main` and push. Use the supplied screenshot in the README and on the future website, which must not contain the private material.
+- **Computer:** XPS-8950
+- **Agent:** Claude Code
+
 ## User Prompt 17
 
 - **Timestamp:** 2026-12-19T17:19:53
