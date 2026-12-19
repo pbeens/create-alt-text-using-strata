@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Create Alt Text Using Strata</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="/charts.js" defer></script>
-  <script src="/app.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="charts.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
   <header>
@@ -44,6 +44,10 @@
           <form id="strata-form">
             <label for="key">API key</label>
             <input id="key" type="password" autocomplete="off">
+            <div class="choice">
+              <input id="remember-key" type="checkbox" checked>
+              <div><label for="remember-key">Remember this key</label> <span class="muted">in this browser</span></div>
+            </div>
             <div class="row"><button type="submit">Check Strata</button></div>
           </form>
           <p id="strata-note" class="muted" role="status">Strata must be running, with a model that reads pictures.</p>
@@ -76,14 +80,13 @@
               <option value="640">640 pixels (faster)</option>
             </select>
           </label>
-          <label>Photos per request <input id="batch_size" type="number" min="1" max="64" step="1"></label>
-          <label>Requests at once <input id="requests" type="number" min="1" max="16" step="1"></label>
+          <label>Photos per request <input id="batch_size" type="number" min="1" max="64" step="1" value="8"></label>
+          <label>Requests at once <input id="requests" type="number" min="1" max="16" step="1" value="1"></label>
         </div>
         <label for="prompt">Instructions for the model</label>
-        <textarea id="prompt" rows="4"></textarea>
+        <textarea id="prompt" rows="4">Write concise plain-text alt text for each photograph. Describe only what is visibly shown. Mention the main subject, setting, and any action. Do not guess names, dates, locations, identities, or unreadable text. Use one sentence, ideally under thirty words.</textarea>
         <div class="row">
-          <button id="reset-prompt" type="button">Use the standard instructions</button>
-          <span id="prompt-note" class="muted" role="status"></span>
+          <button id="reset-prompt" type="button" hidden>Restore the standard instructions</button>
         </div>
       </details>
     </section>

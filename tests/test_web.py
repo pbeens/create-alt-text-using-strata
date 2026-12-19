@@ -6,12 +6,18 @@ from __future__ import annotations
 
 import http.client
 import json
+import re
+import shutil
+import subprocess
 import threading
 import time
+from pathlib import Path
 
 import pytest
 
 from create_alt_text import web
+from create_alt_text.processor import Settings
+from create_alt_text.strata import DEFAULT_PROMPT
 from create_alt_text.web import App, Server
 from test_processor import KEY, add_photo, strata, texts  # noqa: F401  (strata is a fixture)
 
@@ -235,3 +241,23 @@ def test_output_choices(tmp_path, strata, browser):  # noqa: F811
     for piccraft, remaining in [(False, 0), (True, 1)]:
         browser.post("/api/folder", folder=str(tmp_path), piccraft=piccraft)
         assert browser.get("/api/state")["progress"]["remaining"] == remaining
+
+
+def test_page_shows_the_standard_options(browser):
+    """
+    The values written in the page match the tool's own defaults.
+    """
+    page = browser.send("GET", "/")[2].decode("utf-8")
+    assert re.search(r'<textarea id="prompt"[^>]*>(.*?)</textarea>', page, re.S)[1] == DEFAULT_PROMPT
+    assert re.search(r'id="batch_size"[^>]* value="(\d+)"', page)[1] == str(Settings.batch_size)
+    assert re.search(r'id="requests"[^>]* value="(\d+)"', page)[1] == str(Settings.requests)
+    assert re.search(r'id="max_edge">\s*<option value="(\d+)"', page)[1] == str(Settings.max_edge)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node.js is not installed")
+@pytest.mark.parametrize("name", ["app.js", "charts.js"])
+def test_page_scripts_are_complete(name):
+    """
+    The page's scripts have no syntax errors.
+    """
+    subprocess.run(["node", "--check", str(Path(web.__file__).parent / "page" / name)], check=True)

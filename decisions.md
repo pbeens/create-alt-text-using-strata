@@ -2,6 +2,13 @@
 
 Newest first. Current code and newer instructions win if an entry is stale.
 
+## 2026-12-19: The browser may remember the API key
+
+- **Context:** typing the key in every session is tedious.
+- **Decision:** after Strata accepts a key typed in the page, keep it in the browser's local storage. A checkbox turns this off and deletes the key. The server still keeps it in memory only.
+- **Risk:** it is plain text in the browser profile, and belongs to one port. Another program serving pages at the same address could read it.
+- **Alternatives:** Windows Credential Manager, which needs more code.
+
 ## 2026-12-19: PicCraft files and CSV are both optional
 
 - **Context:** not everyone uses PicCraft, and the CSV was never read back.

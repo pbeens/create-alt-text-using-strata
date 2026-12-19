@@ -13,6 +13,7 @@ A Windows desktop utility that writes alt text for a folder of JPEGs using a vis
 ## Folder map
 
 - `create_alt_text/`: application code. The web interface (`web.py` and `page/`) and command line (`cli.py`) both call `processor.py`.
+- `start.cmd`: opens the web interface with a double-click.
 - `tests/`: automated tests with a fake Strata server and generated images.
 - `reference/`: private, ignored by git. Never commit it or copy personal details from it.
 - `website/` (when built): website source. `docs/` will hold generated output only; never edit it by hand.
@@ -24,7 +25,7 @@ A Windows desktop utility that writes alt text for a folder of JPEGs using a vis
 - Never write to a sidecar that is invalid or has a version above 1.
 - Preserve existing fields. Replace non-empty `alt_text` only on explicit request.
 - Contact only Strata on the local machine by default.
-- Never store the API key in the repository, logs or progress files, or send it to the web page.
+- Never store the API key in the repository, logs or progress files. The server never sends it to the web page. The page may keep a key typed there in the browser's local storage, while **Remember this key** is ticked.
 - The web server listens on this computer only. Keep its host, cookie and origin checks on every request.
 - Never change folder permissions without asking.
 - Never commit photos, thumbnails, sidecars, logs or keys.

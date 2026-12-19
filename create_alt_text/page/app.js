@@ -7,7 +7,8 @@ const STATES = {
 };
 const MEASURES = [["images", "Images described"], ["tokens_in", "Tokens in (read)"], ["tokens_out", "Tokens out (written)"]];
 let state = null;
-let defaults = null;
+// The page itself holds the standard values, which a test keeps the same as the tool's.
+const defaults = { prompt: $("prompt").value };
 let history = null;
 let busy = false;
 let closed = false;
@@ -18,6 +19,7 @@ let shownErrors = "";
 const saved = {
   get(name) { try { return localStorage.getItem(name); } catch { return null; } },
   set(name, value) { try { localStorage.setItem(name, value); } catch { /* not kept */ } },
+  remove(name) { try { localStorage.removeItem(name); } catch { /* nothing kept */ } },
 };
 
 async function call(path, body) {
@@ -28,7 +30,7 @@ async function call(path, body) {
   try {
     response = await fetch(path, options);
   } catch {
-    throw new Error("The tool is not answering. Check its PowerShell window.");
+    throw new Error("The tool is not answering. Check that its window is still open.");
   }
   const text = await response.text();
   let data;
@@ -254,8 +256,13 @@ function start(retry) {
       max_edge: Number($("max_edge").value), prompt: $("prompt").value, retry_failed: retry,
       piccraft: $("piccraft").checked, csv: $("csv-output").checked,
     });
-    saved.set("prompt", $("prompt").value === defaults?.prompt ? "" : $("prompt").value);
+    saved.set("prompt", $("prompt").value === defaults.prompt ? "" : $("prompt").value);
   });
+}
+
+// Offer the standard instructions only after they have been changed.
+function showPromptButton() {
+  $("reset-prompt").hidden = $("prompt").value.trim() === defaults.prompt;
 }
 
 function setTheme(theme) {
@@ -276,18 +283,28 @@ $("folder-form").addEventListener("submit", (event) => {
   event.preventDefault();
   act(() => call("/api/folder", { folder: $("folder").value, piccraft: $("piccraft").checked }));
 });
-$("strata-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  act(async () => {
+// Send a key to the tool, and keep it in this browser only once Strata has accepted it.
+function checkStrata(key) {
+  return act(async () => {
     $("strata-note").textContent = "Checking…";
     try {
-      const { model } = await call("/api/check", { key: $("key").value });
+      const { model } = await call("/api/check", { key });
+      if (key && $("remember-key").checked) saved.set("key", key);
       $("key").value = "";
       $("strata-note").textContent = `Strata is ready. Model: ${model}`;
     } catch (error) {
       $("strata-note").textContent = error.message;
     }
   });
+}
+$("strata-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  checkStrata($("key").value.trim());
+});
+$("remember-key").checked = saved.get("remember-key") !== "off";
+$("remember-key").addEventListener("change", () => {
+  saved.set("remember-key", $("remember-key").checked ? "on" : "off");
+  if (!$("remember-key").checked) saved.remove("key");
 });
 for (const id of ["piccraft", "csv-output"]) {
   $(id).checked = saved.get(id) !== "off";
@@ -303,15 +320,13 @@ $("retry").addEventListener("click", () => start(true));
 $("pause").addEventListener("click", () => act(() => call(`/api/${$("pause").dataset.action}`, {})));
 $("stop").addEventListener("click", () => act(() => call("/api/stop", {})));
 $("csv").addEventListener("click", () => act(() => call("/api/csv", {})));
-$("reset-prompt").addEventListener("click", async () => {
-  try {
-    defaults ??= await call("/api/defaults");
-    $("prompt").value = defaults.prompt;
-    saved.set("prompt", "");
-    $("prompt-note").textContent = "The standard instructions are in the box above.";
-  } catch (error) { $("prompt-note").textContent = error.message; }
+$("reset-prompt").addEventListener("click", () => {
+  $("prompt").value = defaults.prompt;
+  saved.set("prompt", "");
+  showPromptButton();
+  $("prompt").focus();
 });
-$("prompt").addEventListener("input", () => { $("prompt-note").textContent = ""; });
+$("prompt").addEventListener("input", showPromptButton);
 $("range").addEventListener("change", loadHistory);
 $("quit").addEventListener("click", async () => {
   if (!confirm("Close the tool? A running job stops after its current batch, and you can continue it later.")) return;
@@ -326,13 +341,18 @@ window.addEventListener("resize", () => { clearTimeout(resizing); resizing = set
 
 showText($("close-note"), $("close-note").textContent);
 setTheme(saved.get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-(async () => {
-  try {
-    defaults = await call("/api/defaults");
-    for (const name of ["batch_size", "requests", "max_edge"]) $(name).value = defaults[name];
-    $("prompt").value = saved.get("prompt") || defaults.prompt;
-  } catch (error) { notify(error.message); }
-  await refresh();
+$("prompt").value = saved.get("prompt") || defaults.prompt;
+showPromptButton();
+if (location.protocol === "file:") {
+  // Opened as a file, the page has no tool behind it, so say how to start it.
+  for (const control of document.querySelectorAll("main button, main input, main select, main textarea")) control.disabled = true;
+  $("quit").hidden = true;
+  notify("This is only the page's file, so it cannot do anything. Double-click start.cmd in the project folder to open the working page.");
+} else {
+  refresh().then(() => {
+    // A key that the tool already has, such as one set in PowerShell, comes first.
+    if (state && !state.has_key && saved.get("key")) checkStrata(saved.get("key"));
+  });
   setInterval(() => { if (!busy) refresh(); }, 1500);
   setInterval(() => { if (state?.active) loadHistory(); }, 15000);
-})();
+}

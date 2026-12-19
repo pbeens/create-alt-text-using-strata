@@ -2,6 +2,23 @@
 
 Paraphrased, program-related prompts, newest first.
 
+## User Prompt 17
+
+- **Timestamp:** 2026-12-19T17:19:53
+- **Goal:** Remember the API key between sessions.
+- **Summary:** Store a key typed into the web page in the browser, and reload it automatically.
+- **Computer:** XPS-8950
+- **Agent:** Claude Code
+
+## User Prompt 16
+
+- **Timestamp:** 2026-12-19T17:15:07
+- **Goal:** Fix the web page's appearance and defaults.
+- **Summary:** Pre-fill the options and the standard instructions, put the output checkboxes beside their labels, and make the page follow the design standard. The page appeared unstyled.
+- **Computer:** XPS-8950
+- **Agent:** Claude Code
+- **Technical context:** the symptoms matched opening `index.html` directly, without the tool running.
+
 ## User Prompt 15
 
 - **Timestamp:** 2026-12-19T17:12:42

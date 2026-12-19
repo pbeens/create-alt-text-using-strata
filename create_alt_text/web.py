@@ -382,7 +382,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(303, b"", "text/plain", Location="/", Set_Cookie=(
                 f"{self.server.cookie}={self.server.token}; Path=/; HttpOnly; SameSite=Strict"))
         if not self.signed_in():
-            return self.refuse("Open the full address shown in the PowerShell window where the tool was started.")
+            return self.refuse("Open the full address shown in the window where the tool is running.")
         app = self.server.app
         if url.path == "/favicon.ico":
             return self.reply(204, b"", "image/x-icon")
@@ -392,9 +392,6 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if url.path == "/api/state":
                 return self.send_json(app.state())
-            if url.path == "/api/defaults":
-                return self.send_json({"prompt": DEFAULT_PROMPT, "batch_size": Settings.batch_size,
-                                       "requests": Settings.requests, "max_edge": Settings.max_edge})
             if url.path == "/api/history":
                 return self.send_json(app.history(query.get("range", [""])[0]))
         except Exception as exc:

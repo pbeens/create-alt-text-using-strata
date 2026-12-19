@@ -75,21 +75,21 @@ Run these commands from the project folder, with your own photo folder in place 
 
 1. Start Strata and wait until the model has loaded. Close [PicCraft](https://peter.beens.ca/PicCraft/).
 
-2. If Strata uses an API key, give it to the tool:
+2. If Strata uses an API key, paste it into the web page when it opens and select **Check Strata**. The browser remembers the key for next time, as plain text in your browser profile. To delete it, clear **Remember this key**. Or set the key in PowerShell before you start the tool there:
 
    ```powershell
    $env:STRATA_API_KEY = 'paste-the-key-here'
    ```
 
-   This lasts until you close the window. You can also paste the key into the web page instead. If you started the model with Strata's terminal version, `strata launch --show-key` prints the key. Never save the key in this project.
+   This lasts until you close the window. If you started the model with Strata's terminal version, `strata launch --show-key` prints the key. Never save the key in this project.
 
-3. Open the web interface:
+3. Double-click `start.cmd` in the project folder to open the web interface. You can also start it from PowerShell:
 
    ```powershell
    .\.venv\Scripts\python.exe -m create_alt_text
    ```
 
-   Your browser opens a page where you choose the folder, start, pause and stop, and see the latest descriptions, the speed and any problems. If it doesn't open, copy the address from the PowerShell window. You can close the browser tab while a job runs, but keep the PowerShell window open.
+   Your browser opens a page where you choose the folder, start, pause and stop, and see the latest descriptions, the speed and any problems. If it doesn't open, copy the address from the window that the tool runs in. You can close the browser tab while a job runs, but keep that window open.
 
 The page can be opened only on this computer, through the private address that the tool prints.
 
