@@ -1,0 +1,19 @@
+# Private starting material: do not publish
+reference/
+START_HERE_PROMPT.md
+
+# Generated output and photo data
+_alt-text/
+_thumbnails/
+.piccraft.json*
+*.jsonl
+*.log
+*.db
+*.jpg
+*.jpeg
+
+# Local environment and secrets
+.venv/
+__pycache__/
+.pytest_cache/
+.env
