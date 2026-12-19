@@ -4,7 +4,7 @@
     "href": "use.html#setup",
     "title": "Create Alt Text Using Strata",
     "section": "Set up a job",
-    "text": "Set up a job\n\n\n\nThe three steps. Click a picture to enlarge it.\n\n\n\nChoose your photos. Select Choose folder, or type the folder’s path and select Count photos. Choose the highest folder you want, such as one for a whole year. Subfolders are included.\nConnect to Strata. If Strata uses an API key, paste it in. Then select Check Strata.\nChoose what to save, then select Start. If part of the folder is already done, the button says Continue.\n\nTry a few photos first. Open Options, set Photos this time to 20, and look at the results before you describe everything."
+    "text": "Set up a job\n\n\n\nThe three steps. Click a picture to enlarge it.\n\n\n\nChoose your photos. Select Choose folder, or type the folder’s path and select Count photos. Choose the highest folder you want, such as one for a whole year. Subfolders are included.\nConnect to Strata. If Strata uses an API key, paste it in. Then select Check Strata.\nChoose what to save, then select Start. If part of the folder is already done, the button says Continue.\n\n\nOther programs may slow down while a job runs, because the model can use most of your graphics card’s memory. How to free it up.\n\nTry a few photos first. Open Options, set Photos this time to 20, and look at the results before you describe everything."
   },
   {
     "objectID": "use.html#progress",
@@ -95,7 +95,7 @@
     "href": "help.html#speed",
     "title": "Create Alt Text Using Strata",
     "section": "Speed",
-    "text": "Speed\n\nIt’s slower than expected\nClose other programs that use the graphics card. A smaller image size is faster but misses small details. A smaller model that fits in your graphics card’s memory may help most."
+    "text": "Speed\n\nIt’s slower than expected\nClose other programs that use the graphics card. A smaller image size is faster but misses small details. A smaller model that fits in your graphics card’s memory may help most.\n\n\nMy computer is slow during a job\nThe model can use most of your graphics card’s memory and keep the card busy. Select Pause to let other programs use the card for a while. The model stays in memory, so to free that too, select Stop, then unload the model or close Strata. You can continue the job later."
   },
   {
     "objectID": "help.html#else",
@@ -116,7 +116,7 @@
     "href": "index.html#speed",
     "title": "Create Alt Text Using Strata",
     "section": "How fast is it?",
-    "text": "How fast is it?\nOn an NVIDIA RTX 3060 with 12 GB of memory, our jobs ran at about 800 to 1,300 photos an hour. At that speed, 10,000 photos take roughly 8 to 13 hours. The page shows your own speed and the time left, with charts for each hour."
+    "text": "How fast is it?\nOn an NVIDIA RTX 3060 with 12 GB of memory, our jobs ran at about 800 to 1,300 photos an hour. At that speed, 10,000 photos take roughly 8 to 13 hours. The page shows your own speed and the time left, with charts for each hour.\n\nYour computer may slow down during a job. The model can use most of your graphics card’s memory, depending on the card and the model. On our 12 GB card, about 11.5 GB was in use and the card was almost fully busy. Games, video editors and other programs that use the graphics card may run slowly, so you may want to run large jobs overnight."
   },
   {
     "objectID": "index.html#check",

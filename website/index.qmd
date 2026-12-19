@@ -59,6 +59,10 @@ Choose [PicCraft](https://peter.beens.ca/PicCraft/) files beside your photos, on
 
 On an NVIDIA RTX 3060 with 12 GB of memory, our jobs ran at about 800 to 1,300 photos an hour. At that speed, 10,000 photos take roughly 8 to 13 hours. The page shows your own speed and the time left, with charts for each hour.
 
+::: {.panel}
+**Your computer may slow down during a job.** The model can use most of your graphics card's memory, depending on the card and the model. On our 12 GB card, about 11.5 GB was in use and the card was almost fully busy. Games, video editors and other programs that use the graphics card may run slowly, so you may want to run large jobs overnight.
+:::
+
 ## Check the descriptions {#check}
 
 ::: {.panel}

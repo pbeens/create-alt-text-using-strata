@@ -21,6 +21,10 @@ Open Strata and load your model. Close [PicCraft](https://peter.beens.ca/PicCraf
 2. **Connect to Strata.** If Strata uses an API key, paste it in. Then select **Check Strata**.
 3. **Choose what to save**, then select **Start**. If part of the folder is already done, the button says **Continue**.
 
+::: {.panel}
+**Other programs may slow down while a job runs**, because the model can use most of your graphics card's memory. [How to free it up](help.qmd#slow-computer).
+:::
+
 **Try a few photos first.** Open **Options**, set **Photos this time** to 20, and look at the results before you describe everything.
 
 ## Follow the progress {#progress}

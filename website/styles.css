@@ -93,6 +93,16 @@ body td code:not(.sourceCode) {
 p,
 li {
   max-width: 72ch;
+  text-wrap: pretty;
+}
+
+/* Short text beside full-width pictures and boxes uses the same width. */
+.lead p,
+.note p,
+.panel p,
+figcaption {
+  max-width: none;
+  text-wrap: pretty;
 }
 
 h1,
@@ -137,7 +147,6 @@ h3 {
 
 .lead p {
   font-weight: 400;
-  max-width: 62ch;
   font-size: 1.2rem;
 }
 
@@ -193,7 +202,6 @@ figure img {
 }
 
 figcaption {
-  max-width: 72ch;
   margin-top: 8px;
 }
 
@@ -301,6 +309,7 @@ figcaption {
 }
 
 .panel {
+  margin: 24px 0;
   padding: 24px;
   border: 1px solid var(--color-line);
   border-radius: 8px;

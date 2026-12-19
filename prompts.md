@@ -2,6 +2,22 @@
 
 Paraphrased, program-related prompts, newest first.
 
+## User Prompt 21
+
+- **Timestamp:** 2026-12-19T18:53:54
+- **Goal:** Finish the website's first release.
+- **Summary:** Link to the website from the README, fix text on the home page that wraps too early, then commit to `main` and push.
+- **Computer:** XPS-8950
+- **Agent:** Claude Code
+
+## User Prompt 20
+
+- **Timestamp:** 2026-12-19T18:34:35
+- **Goal:** Warn about graphics card use, and describe the repository.
+- **Summary:** Publish the website, then add a warning that the program can use most of the graphics card's memory and slow down other programs. Suggest a repository description.
+- **Computer:** XPS-8950
+- **Agent:** Claude Code
+
 ## User Prompt 19
 
 - **Timestamp:** 2026-12-19T17:48:35

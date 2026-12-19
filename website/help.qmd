@@ -73,6 +73,10 @@ Close it in Excel. The tool updates it again within a few minutes, and when the 
 
 Close other programs that use the graphics card. A smaller image size is faster but misses small details. A smaller model that fits in your graphics card's memory may help most.
 
+### My computer is slow during a job {#slow-computer}
+
+The model can use most of your graphics card's memory and keep the card busy. Select **Pause** to let other programs use the card for a while. The model stays in memory, so to free that too, select **Stop**, then unload the model or close Strata. You can continue the job later.
+
 ## Something else {#else}
 
 See Strata's [troubleshooting guide](https://github.com/Niko1221/Strata/blob/main/docs/TROUBLESHOOTING.md), or [report a problem with this tool](https://github.com/pbeens/create-alt-text-using-strata/issues). Leave out your API key and the tool's private address.

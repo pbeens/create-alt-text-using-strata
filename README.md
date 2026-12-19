@@ -2,7 +2,7 @@
 
 A Windows utility that writes short alt-text descriptions for a folder of JPEGs, using a vision model that runs on your own computer in [Strata](https://github.com/Niko1221/Strata). Photos are not sent to an outside service.
 
-**Status:** the web interface and command line both work. A fuller user guide is planned.
+**Website:** [peter.beens.ca/create-alt-text-using-strata](https://peter.beens.ca/create-alt-text-using-strata/), with a guide, help and more pictures.
 
 ![The web interface during a job, showing progress, speed, time left, and the latest photos with their descriptions](images/progress.png)
 
@@ -20,6 +20,9 @@ It never changes your photos, and it never replaces alt text that is already the
 - Windows 10 or 11
 - [Python](https://www.python.org/downloads/) 3.12 or later
 - [Strata](https://github.com/Niko1221/Strata) with a model that can read pictures (see step 1)
+
+> [!WARNING]
+> The model can use most of your graphics card's memory, depending on the card and the model. Other programs may run slowly during a job.
 
 ## Set up (once)
 
