@@ -64,13 +64,15 @@ def inside_catalog(folder: Path) -> bool:
     return any(os.path.exists(fs(parent / MARKER_NAME)) for parent in (folder, *folder.parents))
 
 
-def scan(root: Path, stopped: Callable[[], bool] = lambda: False, probe: bool = True) -> Scan:
+def scan(root: Path, stopped: Callable[[], bool] = lambda: False, probe: bool = True,
+         piccraft: bool = True) -> Scan:
     """
     Walk the tree and sort photos by whether their sidecar already has alt text.
 
     Links and junctions are not followed. Folders whose sidecar is invalid, or
     which cannot be written to, are reported and their photos are left alone.
     With `probe=False` the write test is left out, so nothing is created.
+    With `piccraft=False` sidecars will not be written, so neither problem matters.
     """
     result = Scan()
     waiting = [""]
@@ -102,17 +104,21 @@ def scan(root: Path, stopped: Callable[[], bool] = lambda: False, probe: bool = 
         waiting.extend(sorted(subfolders, key=str.lower, reverse=True))
         if photos:
             photos.sort(key=lambda photo: photo.name.lower())
-            _sort_photos(folder, relative or ".", photos, result, probe)
+            _sort_photos(folder, relative or ".", photos, result, probe, piccraft)
     return result
 
 
-def _sort_photos(folder: Path, label: str, photos: list[Photo], result: Scan, probe: bool) -> None:
+def _sort_photos(folder: Path, label: str, photos: list[Photo], result: Scan, probe: bool,
+                 piccraft: bool) -> None:
     """
     Add one folder's photos to the right list.
     """
     try:
         data, _ = sidecar.read(folder)
     except (sidecar.SidecarError, OSError) as exc:
+        if not piccraft:
+            result.pending.extend(photos)
+            return
         result.problems[label] = str(exc)
         result.blocked.extend(photos)
         return
@@ -120,7 +126,7 @@ def _sort_photos(folder: Path, label: str, photos: list[Photo], result: Scan, pr
     for photo in photos:
         photo.alt_text = sidecar.alt_text(data, photo.name)
         (result.described if photo.alt_text else pending).append(photo)
-    if pending and probe and not can_write(folder):
+    if pending and piccraft and probe and not can_write(folder):
         result.problems[label] = "Folder does not allow new files, so descriptions cannot be saved"
         result.blocked.extend(pending)
     else:

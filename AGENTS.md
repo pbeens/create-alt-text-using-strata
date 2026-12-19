@@ -12,7 +12,7 @@ A Windows desktop utility that writes alt text for a folder of JPEGs using a vis
 
 ## Folder map
 
-- `create_alt_text/`: application code. The GUI and command line (`cli.py`) both call `processor.py`.
+- `create_alt_text/`: application code. The web interface (`web.py` and `page/`) and command line (`cli.py`) both call `processor.py`.
 - `tests/`: automated tests with a fake Strata server and generated images.
 - `reference/`: private, ignored by git. Never commit it or copy personal details from it.
 - `website/` (when built): website source. `docs/` will hold generated output only; never edit it by hand.
@@ -24,7 +24,8 @@ A Windows desktop utility that writes alt text for a folder of JPEGs using a vis
 - Never write to a sidecar that is invalid or has a version above 1.
 - Preserve existing fields. Replace non-empty `alt_text` only on explicit request.
 - Contact only Strata on the local machine by default.
-- Never store the API key in the repository, logs or progress files.
+- Never store the API key in the repository, logs or progress files, or send it to the web page.
+- The web server listens on this computer only. Keep its host, cookie and origin checks on every request.
 - Never change folder permissions without asking.
 - Never commit photos, thumbnails, sidecars, logs or keys.
 - Ask before using the GPU, creating a remote or pushing.
@@ -35,12 +36,13 @@ A Windows desktop utility that writes alt text for a folder of JPEGs using a vis
 - Plan non-trivial work in `tasks.md`. Get approval for substantial, risky or structural changes, then record the outcome after verifying it.
 - Check `decisions.md` before consequential changes, and record new ones there.
 - Log program-related prompts in `prompts.md`: newest first, paraphrased, with timestamp, goal, summary, hostname and agent.
-- Follow `DESIGN.md` for the website. Record intentional differences in `DESIGN.local.md`.
+- Follow `DESIGN.md` for the web interface and website. Record intentional differences in `DESIGN.local.md`.
 - Keep this file concise and durable. It is not a session log or changelog.
 - Update `README.md` and this file when behavior or structure changes, and link new documents from the nearest index.
 
 ## Conventions
 
+- In public text and the web page, link PicCraft to <https://peter.beens.ca/PicCraft/>.
 - Docstrings use multi-line triple-quoted format.
 - Folder names are lowercase kebab-case; Python packages use underscores.
 - Shared utilities go in `scripts/`, reusable workflows in `skills/`, and builds in `dist/`. Create each only when needed, with a README.

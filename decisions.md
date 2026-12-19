@@ -2,6 +2,12 @@
 
 Newest first. Current code and newer instructions win if an entry is stale.
 
+## 2026-12-19: PicCraft files and CSV are both optional
+
+- **Context:** not everyone uses PicCraft, and the CSV was never read back.
+- **Decision:** either output can be turned off, but not both. With PicCraft output on, sidecars decide what is done, as before. With it off, the catalog database does, and nothing is written beside the photos.
+- **Consequence:** deleting `_alt-text` after a CSV-only job loses its progress.
+
 ## 2026-12-19: Thumbnails are not kept
 
 - **Context:** the owner decided that saved thumbnails are not needed, which reverses the starting brief.

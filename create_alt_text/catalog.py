@@ -11,11 +11,13 @@ import os
 import sqlite3
 import sys
 import time
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
 from .paths import atomic_write, fs
-from .scanner import MARKER_NAME, Photo
+from .scanner import MARKER_NAME, Photo, Scan, scan
 from .strata import Usage
 
 CATALOG_NAME = "_alt-text"
@@ -61,18 +63,70 @@ def past_rate(db: sqlite3.Connection) -> float | None:
     return described / seconds if described and seconds else None
 
 
-def saved_rate(folder: Path) -> float | None:
+def recent_rate(db: sqlite3.Connection, since: float) -> float | None:
     """
-    Return the past rate from a catalog folder without changing or locking it.
+    Return photos per second while Strata was working since a given time.
+    """
+    images, seconds = db.execute(
+        "SELECT SUM(images), SUM(seconds / parallel) FROM requests WHERE finished >= ?", (since,)).fetchone()
+    return images / seconds if images and seconds else None
+
+
+def history(db: sqlite3.Connection, since: float, bucket: int, offset: int = 0) -> list[dict]:
+    """
+    Return images and tokens per time bucket, across sessions, for charts.
+
+    `offset` is the local clock's distance from UTC in seconds, so that days
+    start at midnight. Buckets with no requests are left out.
+    """
+    rows = db.execute(
+        "SELECT CAST((finished + ?1) / ?2 AS INTEGER) * ?2 - ?1, SUM(images), SUM(tokens_in), SUM(tokens_out) "
+        "FROM requests WHERE finished >= ?3 GROUP BY 1 ORDER BY 1", (offset, bucket, since))
+    return [dict(zip(("start", "images", "tokens_in", "tokens_out"), row)) for row in rows]
+
+
+@contextmanager
+def reading(folder: Path) -> Iterator[sqlite3.Connection | None]:
+    """
+    Open a catalog folder's database for reading only, or give None if there is none.
+
+    This works during a run, including one in another window.
     """
     path = folder / "_data" / "catalog.db"
     if not path.exists():
-        return None
+        yield None
+        return
     db = sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)
     try:
-        return past_rate(db)
+        yield db
     finally:
         db.close()
+
+
+def survey(root: Path, name: str = CATALOG_NAME, piccraft: bool = True,
+           stopped: Callable[[], bool] = lambda: False, probe: bool = True) -> Scan:
+    """
+    Scan a folder and decide what is done.
+
+    With PicCraft output, a photo is done when its sidecar has text. Without it,
+    text in the database also counts, if the photo has not changed since.
+    """
+    found = scan(root, stopped, probe, piccraft)
+    if piccraft:
+        return found
+    with reading(root / name) as db:
+        rows = db.execute("SELECT path, size, modified, alt_text FROM photos WHERE alt_text != ''") if db else ()
+        saved = {row[0]: row[1:] for row in rows}
+    pending = []
+    for photo in found.pending:
+        size, modified, text = saved.get(photo.relative, (None, None, ""))
+        if (size, modified) == (photo.size, photo.modified):
+            photo.alt_text = text
+            found.described.append(photo)
+        else:
+            pending.append(photo)
+    found.pending = pending
+    return found
 
 
 class Catalog:
@@ -159,16 +213,16 @@ class Catalog:
 
     def earlier_text(self, photo: Photo, sha256: str, request: str) -> str | None:
         """
-        Return text generated for an identical photo with the same model and prompt.
+        Return text generated for an identical photo, if possible with the same model and prompt.
 
-        If this same photo already received text that is now gone, the user
+        If this photo's sidecar already received text that is now gone, the user
         removed it, so it gets a new description.
         """
         row = self.db.execute("SELECT written_for FROM photos WHERE path = ?", (photo.relative,)).fetchone()
         if row and row[0] == sha256:
             return None
-        row = self.db.execute("SELECT alt_text FROM descriptions WHERE sha256 = ? AND request = ?",
-                              (sha256, request)).fetchone()
+        row = self.db.execute("SELECT alt_text FROM descriptions WHERE sha256 = ? "
+                              "ORDER BY request = ? DESC, rowid DESC LIMIT 1", (sha256, request)).fetchone()
         return row[0] if row else None
 
     def save_text(self, sha256: str, request: str, text: str) -> None:
@@ -177,12 +231,12 @@ class Catalog:
         """
         self.db.execute("INSERT OR REPLACE INTO descriptions VALUES (?, ?, ?)", (sha256, request, text))
 
-    def set_described(self, photo: Photo, text: str, sha256: str) -> None:
+    def set_described(self, photo: Photo, text: str, written_for: str | None) -> None:
         """
-        Record that a photo's sidecar now has text.
+        Record a photo's text. `written_for` is its hash if the sidecar was written too.
         """
-        self.db.execute("UPDATE photos SET status = 'described', alt_text = ?, written_for = ?, attempts = 0, "
-                        "error = NULL WHERE path = ?", (text, sha256, photo.relative))
+        self.db.execute("UPDATE photos SET status = 'described', alt_text = ?, written_for = COALESCE(?, written_for), attempts = 0, "
+                        "error = NULL WHERE path = ?", (text, written_for, photo.relative))
 
     def set_failed(self, photo: Photo, error: str, count: bool) -> None:
         """
@@ -230,17 +284,6 @@ class Catalog:
         self.db.execute("INSERT INTO requests VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (
             self.run_id, time.time(), model, batch_size, parallel, max_edge, usage.images, usage.tokens_in,
             usage.tokens_out, usage.seconds, usage.read_ms, usage.write_ms))
-
-    def history(self, since: float, bucket_seconds: int) -> list[dict]:
-        """
-        Return images and tokens per time bucket, across sessions, for charts.
-
-        Buckets with no requests are left out.
-        """
-        rows = self.db.execute(
-            "SELECT CAST(finished / ? AS INTEGER) * ?, SUM(images), SUM(tokens_in), SUM(tokens_out) "
-            "FROM requests WHERE finished >= ? GROUP BY 1 ORDER BY 1", (bucket_seconds, bucket_seconds, since))
-        return [dict(zip(("start", "images", "tokens_in", "tokens_out"), row)) for row in rows]
 
     def write_csv(self) -> None:
         """

@@ -18,8 +18,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from . import sidecar
-from .catalog import CATALOG_NAME, Catalog, past_rate
-from .scanner import Photo, Scan, inside_catalog, scan
+from .catalog import CATALOG_NAME, Catalog, past_rate, survey
+from .scanner import Photo, Scan, inside_catalog
 from .strata import BadReply, SlowReply, StrataClient, StrataUnavailable, Usage
 from .thumbnails import prepare
 
@@ -42,6 +42,8 @@ class Settings:
     workers: int = 4
     limit: int = 0
     retry_failed: bool = False
+    piccraft: bool = True
+    csv: bool = True
     catalog_name: str = CATALOG_NAME
 
 
@@ -111,6 +113,8 @@ class Processor:
         self.settings = settings or Settings()
         if min(self.settings.batch_size, self.settings.requests, self.settings.workers, self.settings.max_edge) < 1:
             raise ValueError("Batch size, requests, workers and image size must be at least 1")
+        if not (self.settings.piccraft or self.settings.csv):
+            raise ValueError("Choose at least one output: PicCraft files or a CSV file.")
         self.progress = Progress()
         self._on_progress = on_progress
         self._on_described = on_described
@@ -152,7 +156,7 @@ class Processor:
         if inside_catalog(self.root):
             raise ValueError("This folder belongs to this tool. Choose the photo folder instead.")
         self._report("scanning")
-        found = scan(self.root, self._stop.is_set)
+        found = survey(self.root, self.settings.catalog_name, self.settings.piccraft, self._stop.is_set)
         if self._stop.is_set():
             return self._report("stopped")
         self.catalog = Catalog(self.root, self.settings.catalog_name)
@@ -204,6 +208,8 @@ class Processor:
         Refresh the CSV file, which fails harmlessly while Excel has it open.
         """
         self._csv_written = time.monotonic()
+        if not self.settings.csv:
+            return
         try:
             self.catalog.write_csv()
         except OSError as exc:
@@ -368,7 +374,7 @@ class Processor:
 
     def _commit(self, texts: list[tuple[Item, str]], request: str) -> None:
         """
-        Save descriptions, writing each folder's sidecar once.
+        Save descriptions, writing each folder's sidecar once if PicCraft output is on.
         """
         folders: dict[str, list[tuple[Photo, str, Item]]] = {}
         for item, text in texts:
@@ -381,8 +387,9 @@ class Processor:
             if folder not in self._backed_up:
                 backup = self.catalog.data / "backups" / self.catalog.run_id / folder / sidecar.SIDECAR_NAME
             try:
-                added = sidecar.add_descriptions(
-                    self.root / folder, {photo.name: text for photo, text, _ in entries}, backup)
+                added = {photo.name: text for photo, text, _ in entries}
+                if self.settings.piccraft:
+                    added = sidecar.add_descriptions(self.root / folder, added, backup)
             except (sidecar.SidecarError, OSError) as exc:
                 for photo, _, _ in entries:
                     self._fail(photo, f"Description could not be saved: {exc}", count=False)
@@ -398,7 +405,7 @@ class Processor:
                     rows.append({"path": photo.relative, "status": "kept-existing"})
                     continue
                 self.progress.described_now += 1
-                self.catalog.set_described(photo, text, item.sha256)
+                self.catalog.set_described(photo, text, item.sha256 if self.settings.piccraft else None)
                 rows.append({"path": photo.relative, "status": "described", "alt_text": text})
                 self._on_described(photo, item.thumbnail, text)
         self.catalog.log(rows)

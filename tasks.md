@@ -2,12 +2,18 @@
 
 ## Current focus
 
-Stage 3: local web GUI
+Stage 5: public documentation
 
 ## Next tasks
 
-- [ ] 3. Local web GUI: folder picker, Strata check, prompt, progress, latest results, errors with retry, and benchmark charts. Done when it stays responsive during a fake-server run and refuses requests from other sites and computers.
+- [ ] 4. Try the web interface with real Strata and the folder dialog.
 - [ ] 5. Public documentation and website, checked against the official Strata docs and following `DESIGN.md`.
+
+## Ideas for later
+
+- Edit descriptions in the browser
+- Queue several folders
+- A double-click `.exe`
 
 ## Open questions
 
@@ -15,6 +21,7 @@ Stage 3: local web GUI
 
 ## Recently completed
 
+- 2026-12-19: Stage 3, the local web interface, tested in Chrome with a fake Strata server.
 - 2026-12-19: Real test on 177 photos: all described, no errors, originals unchanged. Benchmark results are in `decisions.md`.
 - 2026-12-19: Stage 2, the command line (`run`, `status`, `check`).
 - 2026-12-19: Stage 1, the processing module, with tests using a fake Strata server and generated photos.

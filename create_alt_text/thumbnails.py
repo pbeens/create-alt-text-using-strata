@@ -8,7 +8,7 @@ import hashlib
 import io
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 from .paths import fs
 
@@ -24,8 +24,12 @@ def prepare(source: Path, max_edge: int, quality: int) -> tuple[str, bytes]:
     """
     with open(fs(source), "rb") as stream:
         content = stream.read()
-    # Phones and some cameras store JPEGs in the multi-picture (MPO) form.
-    with Image.open(io.BytesIO(content), formats=["JPEG", "MPO"]) as image:
+    try:
+        # Pillow's JPEG reader also accepts the multi-picture form that some cameras use.
+        opened = Image.open(io.BytesIO(content), formats=["JPEG"])
+    except UnidentifiedImageError:
+        raise ValueError("it is empty, damaged or not really a JPEG") from None
+    with opened as image:
         profile = image.info.get("icc_profile") if image.mode == "RGB" else None
         orientation = image.getexif().get(ORIENTATION_TAG)
         # Shrinking before rotating lets the JPEG decoder skip unneeded detail.

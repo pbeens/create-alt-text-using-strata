@@ -17,7 +17,7 @@ from PIL import Image
 
 from create_alt_text import scanner, sidecar
 from create_alt_text.paths import fs
-from create_alt_text.catalog import Catalog, CatalogError
+from create_alt_text.catalog import Catalog, CatalogError, history, reading
 from create_alt_text.processor import Processor, Settings
 from create_alt_text.strata import BadReply, StrataClient, StrataUnavailable, parse_reply
 
@@ -260,7 +260,7 @@ def test_unreadable_photo_does_not_stop_the_run(tmp_path, strata):
     (tmp_path / "bad.jpg").write_bytes(b"damaged")
     worker = make(tmp_path, strata)
     assert worker.run().described == 1
-    assert "could not be read" in worker.errors["bad.jpg"]
+    assert "could not be read: it is empty, damaged or not really a JPEG" in worker.errors["bad.jpg"]
     for _ in range(2):
         worker = make(tmp_path, strata)
         assert worker.run().failed == 1
@@ -513,6 +513,16 @@ def test_rotated_photo_is_upright_without_private_data(tmp_path, strata):
         assert not image.getexif()
 
 
+def test_multi_picture_files(tmp_path, strata):
+    """
+    Cameras that store two pictures in one JPEG file are supported.
+    """
+    first = Image.new("RGB", (400, 300), colour_of(3))
+    first.save(tmp_path / "a.jpg", "MPO", save_all=True, append_images=[Image.new("RGB", (400, 300), "white")])
+    make(tmp_path, strata).run()
+    assert texts(tmp_path) == {"a.jpg": describe(colour_of(3))}
+
+
 def test_second_run_on_the_same_folder_is_refused(tmp_path, strata):
     """
     Two runs cannot write to one catalog together.
@@ -562,11 +572,10 @@ def test_benchmarks(tmp_path, strata):
     assert (result.tokens_in, result.tokens_out) == (400, 40)
     assert (result.tokens_in_per_second, result.tokens_out_per_second) == (500, 20)
     assert result.images_per_hour > 0
-    catalog = Catalog(tmp_path)
-    history = catalog.history(0, 3600)
-    catalog.close()
-    assert sum(row["images"] for row in history) == 8
-    assert sum(row["tokens_in"] for row in history) == 800
+    with reading(tmp_path / "_alt-text") as db:
+        rows = history(db, 0, 3600)
+    assert sum(row["images"] for row in rows) == 8
+    assert sum(row["tokens_in"] for row in rows) == 800
 
 
 def test_failed_requests_count_their_tokens(tmp_path, strata):
@@ -577,9 +586,8 @@ def test_failed_requests_count_their_tokens(tmp_path, strata):
     strata.change = lambda items, colours: []
     result = make(tmp_path, strata).run()
     assert (result.failed, result.tokens_in) == (1, 100)
-    catalog = Catalog(tmp_path)
-    assert catalog.history(0, 3600)[0]["images"] == 0
-    catalog.close()
+    with reading(tmp_path / "_alt-text") as db:
+        assert history(db, 0, 3600)[0]["images"] == 0
 
 
 @pytest.mark.parametrize("url", ["http://example.com/v1", "http://192.168.1.5/v1", "http://127.0.0.1.example.com/v1"])
@@ -653,3 +661,45 @@ def test_csv_is_refreshed_during_a_run(tmp_path, strata, monkeypatch):
     strata.on_request = lambda: seen.append((tmp_path / "_alt-text/alt-text.csv").exists())
     make(tmp_path, strata).run()
     assert seen == [False, True]
+
+
+def test_csv_only_restarts_and_leaves_photo_folders_alone(tmp_path, strata):
+    """
+    Without PicCraft output, the database alone remembers what is done.
+    """
+    expected = {f"Trip/{n}.jpg": add_photo(tmp_path / f"Trip/{n}.jpg", n) for n in range(6)}
+    (tmp_path / "Trip/.piccraft.json").write_text("{damaged")
+    before = {path: path.read_bytes() for path in (tmp_path / "Trip").iterdir()}
+    assert make(tmp_path, strata, piccraft=False, limit=4).run().described == 4
+    result = make(tmp_path, strata, piccraft=False).run()
+    assert (result.described, result.described_now, sum(strata.batches)) == (6, 2, 6)
+    assert {path: path.read_bytes() for path in (tmp_path / "Trip").iterdir()} == before
+    with open(tmp_path / "_alt-text/alt-text.csv", encoding="utf-8-sig", newline="") as stream:
+        assert {row["photo"]: row["alt_text"] for row in csv.DictReader(stream)} == expected
+    Image.new("RGB", (300, 400), "red").save(tmp_path / "Trip/0.jpg")
+    assert make(tmp_path, strata, piccraft=False).run().described_now == 1
+
+
+def test_piccraft_files_can_be_added_later(tmp_path, strata):
+    """
+    Turning PicCraft output on reuses the saved text, even with a new prompt.
+    """
+    expected = {f"{n}.jpg": add_photo(tmp_path / f"{n}.jpg", n) for n in range(5)}
+    make(tmp_path, strata, piccraft=False).run()
+    sent = len(strata.batches)
+    worker = make(tmp_path, strata)
+    worker.client.prompt = "Another prompt."
+    assert worker.run().described == 5
+    assert len(strata.batches) == sent
+    assert texts(tmp_path) == expected
+
+
+def test_csv_is_optional(tmp_path, strata):
+    """
+    PicCraft files alone are enough, but one output is needed.
+    """
+    add_photo(tmp_path / "a.jpg", 1)
+    make(tmp_path, strata, csv=False).run()
+    assert texts(tmp_path) and not (tmp_path / "_alt-text/alt-text.csv").exists()
+    with pytest.raises(ValueError, match="at least one output"):
+        make(tmp_path, strata, csv=False, piccraft=False)

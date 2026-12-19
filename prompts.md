@@ -2,6 +2,38 @@
 
 Paraphrased, program-related prompts, newest first.
 
+## User Prompt 15
+
+- **Timestamp:** 2026-12-19T17:12:42
+- **Goal:** Complete the installation instructions.
+- **Summary:** In the README, explain how to download the tool as a ZIP file, with GitHub Desktop or from the command line, and consider adding help for installing Strata.
+- **Computer:** XPS-8950
+- **Agent:** Claude Code
+
+## User Prompt 14
+
+- **Timestamp:** 2026-12-19T17:10:48
+- **Goal:** Make the outputs optional.
+- **Summary:** Give PicCraft files and the CSV file a checkbox each, provided the CSV is not needed to continue a job.
+- **Computer:** XPS-8950
+- **Agent:** Claude Code
+
+## User Prompt 13
+
+- **Timestamp:** 2026-12-19T17:09:11
+- **Goal:** Improve the web interface.
+- **Summary:** Link every mention of PicCraft to its website, put the standard instructions into the text field when that button is clicked, and keep improving the appearance.
+- **Computer:** XPS-8950
+- **Agent:** Claude Code
+
+## User Prompt 12
+
+- **Timestamp:** 2026-12-19T17:07:13
+- **Goal:** Build the web interface.
+- **Summary:** After asking about batch size, how the speed average is calculated and how much work a web interface would be, asked for the web interface to be built.
+- **Computer:** XPS-8950
+- **Agent:** Claude Code
+
 ## User Prompt 11
 
 - **Timestamp:** 2026-12-19T16:53:27

@@ -2,14 +2,14 @@
 
 A Windows utility that writes short alt-text descriptions for a folder of JPEGs, using a vision model that runs on your own computer in [Strata](https://github.com/Niko1221/Strata). Photos are not sent to an outside service.
 
-**Status:** in development. The command line works; the web interface and user guide come next.
+**Status:** in development. The command line and web interface work; the full user guide comes next.
 
 ## What it does
 
 1. Finds every `.jpg` and `.jpeg` in a folder and its subfolders.
 2. Makes a small copy of each photo in memory and sends it to the local model. The copy is not saved.
 3. Gets back a one-sentence description.
-4. Saves it as `alt_text` in a PicCraft sidecar (`.piccraft.json`) beside the photo, and in a CSV file.
+4. Saves it in either or both of these: a [PicCraft](https://peter.beens.ca/PicCraft/) file (`.piccraft.json`) beside the photo, and one CSV file for the whole folder.
 
 It never changes your photos, and it never replaces alt text that is already there.
 
@@ -17,11 +17,52 @@ It never changes your photos, and it never replaces alt text that is already the
 
 - Windows 10 or 11
 - [Python](https://www.python.org/downloads/) 3.12 or later
-- [Strata](https://github.com/Niko1221/Strata), running with a model that can read pictures. It has been tested with Qwen4-35B-A3B Compact on a 12 GB graphics card.
+- [Strata](https://github.com/Niko1221/Strata) with a model that can read pictures (see step 1)
 
 ## Set up (once)
 
-Download this project, open PowerShell in its folder, and run:
+### 1. Install Strata and a model
+
+Skip this if Strata already runs on your computer.
+
+1. Open Strata's [latest release](https://github.com/Niko1221/Strata/releases/latest), then download and run the Windows installer. Its name ends in `windows-x64-setup.exe`.
+2. Open Strata. The first time, it shows the engine for your graphics card. Choose **Download**.
+3. Choose a model that can read pictures, and leave pictures turned on. Models are large, so the download can take a while.
+4. Load the model, and keep Strata open while you use this tool.
+
+This tool was tested with **Qwen4-35B-A3B, Strata Compact** on an NVIDIA RTX 3060 with 12 GB of graphics memory. For other computers, see Strata's guide to [which model fits](https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md#pick-by-memory).
+
+For supported graphics cards, the terminal version and other help, see Strata's [install guide](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md) and [troubleshooting](https://github.com/Niko1221/Strata/blob/main/docs/TROUBLESHOOTING.md).
+
+### 2. Download this tool
+
+Choose one way.
+
+**ZIP file (simplest)**
+
+1. On the [project page](https://github.com/pbeens/create-alt-text-using-strata), select **Code**, then **Download ZIP**.
+2. Right-click the downloaded file, select **Extract All**, and choose where to keep it.
+
+**GitHub Desktop (easy updates)**
+
+1. Install [GitHub Desktop](https://desktop.github.com/).
+2. On the [project page](https://github.com/pbeens/create-alt-text-using-strata), select **Code**, then **Open with GitHub Desktop**.
+3. Choose where to keep it, then select **Clone**. To update later, select **Fetch origin**, then **Pull origin**.
+
+**Command line**
+
+With [Git](https://git-scm.com/downloads) installed:
+
+```powershell
+git clone https://github.com/pbeens/create-alt-text-using-strata.git
+cd create-alt-text-using-strata
+```
+
+To update later, run `git pull` in that folder.
+
+### 3. Install what it needs
+
+Open the tool's folder in File Explorer, the one that contains `README.md`. Right-click an empty area, select **Open in Terminal**, and run:
 
 ```powershell
 python -m venv .venv
@@ -30,37 +71,61 @@ python -m venv .venv
 
 ## Run it
 
-Run these commands from the project folder, with your own photo folder in place of `D:\Photos\2026`.
+Run these commands from the project folder, with your own photo folder in place of `D:\Pictures\2026`.
 
-1. Start Strata and wait until the model has loaded. Close PicCraft.
+1. Start Strata and wait until the model has loaded. Close [PicCraft](https://peter.beens.ca/PicCraft/).
 
-2. Give the tool your Strata key. If you started the model with Strata's terminal tool, `strata launch --show-key` prints it.
+2. If Strata uses an API key, give it to the tool:
 
    ```powershell
    $env:STRATA_API_KEY = 'paste-the-key-here'
    ```
 
-   This lasts until you close the window. If you skip it, the tool asks for the key each time. Never save the key in this project.
+   This lasts until you close the window. You can also paste the key into the web page instead. If you started the model with Strata's terminal version, `strata launch --show-key` prints the key. Never save the key in this project.
 
-3. Check that Strata is ready:
+3. Open the web interface:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m create_alt_text
+   ```
+
+   Your browser opens a page where you choose the folder, start, pause and stop, and see the latest descriptions, the speed and any problems. If it doesn't open, copy the address from the PowerShell window. You can close the browser tab while a job runs, but keep the PowerShell window open.
+
+The page can be opened only on this computer, through the private address that the tool prints.
+
+### If the tool cannot reach Strata
+
+The tool expects Strata at `http://127.0.0.1:47831/v1`, which the desktop app used in our tests. Strata's terminal version normally uses port 8080. Check the address that Strata shows, and add it to the command:
+
+```powershell
+.\.venv\Scripts\python.exe -m create_alt_text web --url http://127.0.0.1:8080/v1
+```
+
+The `check` and `run` commands below accept `--url` too.
+
+## Or use the terminal
+
+Do steps 1 and 2 above, then:
+
+1. Check that Strata is ready:
 
    ```powershell
    .\.venv\Scripts\python.exe -m create_alt_text check
    ```
 
-4. See how many photos need descriptions. This changes nothing:
+2. See how many photos need descriptions. This changes nothing:
 
    ```powershell
    .\.venv\Scripts\python.exe -m create_alt_text status "D:\Pictures\2026"
    ```
 
-5. Try a few photos first:
+3. Try a few photos first:
 
    ```powershell
    .\.venv\Scripts\python.exe -m create_alt_text run "D:\Pictures\2026" --limit 16
    ```
 
-6. Describe the rest:
+4. Describe the rest:
 
    ```powershell
    .\.venv\Scripts\python.exe -m create_alt_text run "D:\Pictures\2026"
@@ -78,6 +143,8 @@ Descriptions come from an AI model and can be wrong, so review them before you r
 | `--image-size 640` | Longest image edge sent to the model. Smaller is faster but loses detail | 960 |
 | `--batch-size 4` | Photos per request | 8 |
 | `--requests 2` | Requests at the same time, if Strata is set up for it | 1 |
+| `--no-piccraft` | Do not write PicCraft files beside the photos. Use it with `status` too | Off |
+| `--no-csv` | Do not write the CSV file | Off |
 | `--prompt "..."` | Your own instructions for the model | General alt text |
 | `--retry-failed` | Try again with photos that failed in three sessions | Off |
 | `--quiet` | Show progress without each description | Off |
@@ -86,7 +153,7 @@ Add `--help` after `run` to see them all.
 
 ## Large collections
 
-Stop at any time and start again later, over as many sessions as you need. Each session checks the sidecars to see which photos are already described, then continues with the rest, including any photos you have added. Moved or renamed photos keep their descriptions, as long as they stay inside the folder you choose.
+Stop at any time and start again later, over as many sessions as you need. The tool keeps track of which photos are already described and continues with the rest, including any photos you have added. Moved or renamed photos keep their descriptions, as long as they stay inside the folder you choose.
 
 ## What it writes
 
@@ -94,10 +161,10 @@ One `_alt-text` folder inside the folder you choose, not one per subfolder:
 
 | Item | Purpose |
 |---|---|
-| `alt-text.csv` | Every photo with its status and description, refreshed every few minutes |
+| `alt-text.csv` | Every photo with its status and description, refreshed every few minutes. Optional |
 | `_data/` | Catalog database with speed history, results log, progress and sidecar backups |
 
-Beside your photos it writes only `.piccraft.json`, its backup `.piccraft.json.bak`, and short-lived temporary files. Close PicCraft while the tool is running.
+With [PicCraft](https://peter.beens.ca/PicCraft/) output on, it also writes `.piccraft.json`, its backup `.piccraft.json.bak`, and short-lived temporary files beside your photos. Close [PicCraft](https://peter.beens.ca/PicCraft/) while the tool is running. With it off, nothing is written beside your photos. If you turn it on later, the descriptions you already have are saved there without using the model again.
 
 ## Development
 
