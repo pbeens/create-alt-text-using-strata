@@ -47,6 +47,8 @@ A token is a piece of a word or picture. Reading is much faster than writing, so
 
 The tool adds one `_alt-text` folder inside the folder you chose.
 
+The standard instructions ask the model to describe each image on its own, without comparing it with the other images in the same request. If a model still refers to another image, set **Photos per request** to `1` (or use `--batch-size 1`).
+
 | What | Where |
 |---|---|
 | CSV file | `_alt-text\alt-text.csv`, listing every photo. It's refreshed every few minutes |

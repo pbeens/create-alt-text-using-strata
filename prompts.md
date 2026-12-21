@@ -2,6 +2,14 @@
 
 Paraphrased, program-related prompts, newest first.
 
+## User Prompt 22
+
+- **Timestamp:** 2026-12-21T00:00:00-05:00
+- **Goal:** Make each generated alt-text description independent.
+- **Summary:** Update the standard model instructions so images in a multi-image request are described as standalone images, prohibit cross-image references, and document batch size 1 as the fallback when a model still compares images.
+- **Computer:** XPS-8950
+- **Agent:** Codex
+
 ## User Prompt 21
 
 - **Timestamp:** 2026-12-19T18:53:54

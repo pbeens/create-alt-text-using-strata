@@ -150,11 +150,13 @@ Descriptions come from an AI model and can be wrong, so review them before you r
 | `--requests 2` | Requests at the same time, if Strata is set up for it | 1 |
 | `--no-piccraft` | Do not write PicCraft files beside the photos. Use it with `status` too | Off |
 | `--no-csv` | Do not write the CSV file | Off |
-| `--prompt "..."` | Your own instructions for the model | General alt text |
+| `--prompt "..."` | Your own instructions for the model | General alt text, with each image treated independently |
 | `--retry-failed` | Try again with photos that failed in three sessions | Off |
 | `--quiet` | Show progress without each description | Off |
 
 Add `--help` after `run` to see them all.
+
+The standard instructions ask the model to describe each image on its own, without comparing it with the other images in the same request. If a model still refers to another image, set **Photos per request** to `1` (or use `--batch-size 1`).
 
 ## Large collections
 

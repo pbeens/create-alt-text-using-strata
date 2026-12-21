@@ -84,7 +84,7 @@
           <label>Requests at once <input id="requests" type="number" min="1" max="16" step="1" value="1"></label>
         </div>
         <label for="prompt">Instructions for the model</label>
-        <textarea id="prompt" rows="4">Write concise plain-text alt text for each photograph. Describe only what is visibly shown. Mention the main subject, setting, and any action. Do not guess names, dates, locations, identities, or unreadable text. Use one sentence, ideally under thirty words.</textarea>
+        <textarea id="prompt" rows="4">Treat every image independently. For each numbered image, write a self-contained alt-text description based only on that image, as if it were the only image you received. Do not compare images or refer to another, previous, or next image, and do not use phrases such as 'another view' or 'the same'. Write concise plain-text alt text. Describe only what is visibly shown. Mention the main subject, setting, and any action. Do not guess names, dates, locations, identities, or unreadable text. Use one sentence, ideally under thirty words.</textarea>
         <div class="row">
           <button id="reset-prompt" type="button" hidden>Restore the standard instructions</button>
         </div>

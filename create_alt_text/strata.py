@@ -19,7 +19,10 @@ from dataclasses import dataclass
 DEFAULT_URL = "http://127.0.0.1:47831/v1"
 KEY_VARIABLE = "STRATA_API_KEY"
 DEFAULT_PROMPT = (
-    "Write concise plain-text alt text for each photograph. Describe only what is visibly shown. "
+    "Treat every image independently. For each numbered image, write a self-contained alt-text description "
+    "based only on that image, as if it were the only image you received. Do not compare images or refer "
+    "to another, previous, or next image, and do not use phrases such as 'another view' or 'the same'. "
+    "Write concise plain-text alt text. Describe only what is visibly shown. "
     "Mention the main subject, setting, and any action. "
     "Do not guess names, dates, locations, identities, or unreadable text. "
     "Use one sentence, ideally under thirty words."
