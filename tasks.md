@@ -13,6 +13,7 @@ Stage 6: video
 - Edit descriptions in the browser
 - Queue several folders
 - A double-click `.exe`
+- Optional XMP/XML sidecar output: if the target files are XMP, update only existing sidecars and write `Iptc4xmpCore:AltTextAccessibility` while preserving every other field. Never create missing files; reject malformed or unknown XML, refuse non-empty fields unless explicitly overridden, use backups and atomic verified replacement. Evaluate Rust `craft-metadata` (which merges XMP safely but would need integration) versus an optional ExifTool helper. Confirm the exact XML schema first if the files are not XMP.
 
 ## Recently completed
 
