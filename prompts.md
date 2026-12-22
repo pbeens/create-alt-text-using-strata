@@ -2,6 +2,22 @@
 
 Paraphrased, program-related prompts, newest first.
 
+## User Prompt 24
+
+- **Timestamp:** 2026-12-22T00:00:00-05:00
+- **Goal:** Record XML/XMP output as a possible future option.
+- **Summary:** Add a future task for updating existing XMP sidecars with accessibility alt text while preserving all other metadata, and evaluate CraftLibs versus ExifTool after confirming the XML schema.
+- **Computer:** XPS-8950
+- **Agent:** Codex
+
+## User Prompt 23
+
+- **Timestamp:** 2026-12-22T00:00:00-05:00
+- **Goal:** Add source-code and repository links to the bottom of the local web page.
+- **Summary:** Add a footer with a direct application source-code link and the repository root, and style and test both links.
+- **Computer:** XPS-8950
+- **Agent:** Codex
+
 ## User Prompt 22
 
 - **Timestamp:** 2026-12-21T00:00:00-05:00

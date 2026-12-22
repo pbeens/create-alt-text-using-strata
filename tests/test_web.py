@@ -252,6 +252,8 @@ def test_page_shows_the_standard_options(browser):
     assert re.search(r'id="batch_size"[^>]* value="(\d+)"', page)[1] == str(Settings.batch_size)
     assert re.search(r'id="requests"[^>]* value="(\d+)"', page)[1] == str(Settings.requests)
     assert re.search(r'id="max_edge">\s*<option value="(\d+)"', page)[1] == str(Settings.max_edge)
+    assert 'href="https://github.com/pbeens/create-alt-text-using-strata/tree/main/create_alt_text">Source code</a>' in page
+    assert 'href="https://github.com/pbeens/create-alt-text-using-strata">Repository</a>' in page
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="Node.js is not installed")
